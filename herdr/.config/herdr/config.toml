@@ -40,6 +40,31 @@ onboarding = false
 
 name = "kanagawa"
 auto_switch = false
+
+# Kanagawa Dragon overrides on top of the built-in kanagawa theme.
+# Colors for text/red/green/yellow/blue/teal/peach/mauve come from
+# TSoli/kanagawa-dragon-tmux; the surface shades are kanagawa.nvim dragonBlack*.
+[theme.custom]
+panel_bg = "reset"         # transparent: follows terminal bg (#181616, kitty opacity)
+sidebar_bg = "reset"       # transparent, like panel_bg
+surface_dim = "#0d0c0c"    # dragonBlack0
+surface0 = "#282727"       # dragonBlack4
+surface1 = "#393836"       # dragonBlack5
+active_row_bg = "#282727"  # dragonBlack4
+selection_bg = "#393836"   # dragonBlack5
+overlay0 = "#625e5a"       # dragonBlack6
+overlay1 = "#7a8382"
+text = "#c5c9c5"           # dragonWhite
+subtext0 = "#a6a69c"       # dragonGray
+accent = "#8ba4b0"         # dragonBlue2
+red = "#c4746e"            # dragonRed
+green = "#8a9a7b"
+yellow = "#c4b28a"         # dragonYellow
+blue = "#8ba4b0"           # dragonBlue2
+teal = "#8ea4a2"           # dragonAqua
+peach = "#ffa066"
+mauve = "#a292a3"          # dragonPink
+
 [terminal]
 # Executable used for new interactive panes.
 # Empty means $SHELL, then /bin/sh.
@@ -258,8 +283,8 @@ focus_pane_right = ["prefix+l", "ctrl+alt+l"]
 # Ordered status entries at the right edge of the desktop tab bar.
 # Supported types: zoom, hostname, datetime, text, and command.
 # Hostname, datetime, and command entries resolve on the Herdr server.
-# tab_bar_right = []
-# tab_bar_right_separator = " "
+tab_bar_right = [{ type = "zoom" }, { type = "hostname" }]
+tab_bar_right_separator = " · "
 
 # Title Herdr writes to the terminal it runs in, which is what window managers
 # show in title, tab, and group bars. Tokens are {hostname}, {workspace}, {tab},
