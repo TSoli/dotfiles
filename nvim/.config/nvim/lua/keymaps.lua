@@ -119,15 +119,6 @@ local maps = {
 	-- Git
 	{ "n", "<leader>gg", "<cmd>lua _LAZYGIT_TOGGLE()<CR>", "Toggle lazy git" },
 
-	-- Comment
-	{ "n", "<leader>/", "<cmd>lua require('Comment.api').toggle.linewise.current()<CR>", "Comment line" },
-	{
-		"x",
-		"<leader>/",
-		"<esc><cmd>lua require('Comment.api').toggle.linewise(vim.fn.visualmode())<CR>",
-		"Comment selection",
-	},
-
 	-- Undotree
 	-- { "n", "<leader>u", "<cmd>UndotreeToggle<CR>", "Undotree: Toggle" },
 	{ "n", "<leader>u", "<cmd>Telescope undo<CR>", "Telescope: undo" },
@@ -187,3 +178,7 @@ for _, map in ipairs(term_maps) do
 	local mode, bind, cmd, description = unpack(map)
 	keymap(mode, bind, cmd, { silent = true, desc = description })
 end
+
+-- Comment (built-in gc/gcc, Neovim 0.10+; remap needed to reach the built-in mappings)
+vim.keymap.set("n", "<leader>/", "gcc", { remap = true, silent = true, desc = "Comment line" })
+vim.keymap.set("x", "<leader>/", "gc", { remap = true, silent = true, desc = "Comment selection" })

@@ -17,10 +17,6 @@ local M = {
 			event = "VeryLazy",
 		},
 		{
-			"JoosepAlviste/nvim-ts-context-commentstring", -- smart commenting
-			event = "VeryLazy",
-		},
-		{
 			"nvim-tree/nvim-web-devicons", -- nice icons for nvim-tree
 			event = "VeryLazy",
 		},
@@ -95,11 +91,6 @@ function M.config()
 
 		autopairs = { enable = true },
 		autotag = { enable = true },
-
-		ts_context_commentstring = {
-			enable = true,
-			enable_autocmd = false,
-		},
 
 		endwise = { enable = true },
 
